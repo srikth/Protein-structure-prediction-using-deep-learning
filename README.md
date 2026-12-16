@@ -1,6 +1,4 @@
-Here’s a **README in the same detailed style** for **Protein Structure Prediction using Deep Learning**, following the format you like:
 
----
 
 # Protein Structure Prediction using Deep Learning
 
@@ -88,7 +86,7 @@ Performance Evaluation & Visualization
 
 The deep learning framework demonstrates:
 
-* Accurate prediction of protein secondary structures
+* Accurate prediction of protein secondary structures (70.27%)
 * Effective learning of sequence-structure relationships
 * Reduced reliance on computationally expensive experimental methods
 * Visualizations of predicted vs. actual secondary structures for interpretability
