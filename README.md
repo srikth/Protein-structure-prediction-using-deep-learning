@@ -1,154 +1,46 @@
+# Protein Secondary Structure Prediction Using Deep Learning
 
+## Overview
+This project explores deep learning approaches for predicting protein secondary structures from amino acid sequences.
 
-# Protein Structure Prediction using Deep Learning
+The framework investigates sequence representation and neural network architectures for classifying protein residues into three structural categories: alpha helix (H), beta strand (E) and coil (C).
 
-> > Overview
+## Objectives
+- Encode amino acid sequences into numerical representations.
+- Develop deep learning architectures for residue-level prediction.
+- Explore CNN-based feature extraction.
+- Implement bidirectional LSTM networks to capture sequence dependencies.
+- Investigate attention-based sequence modelling.
+- Evaluate prediction performance using Q3 accuracy.
 
-Protein structure prediction is a key challenge in computational biology. The 3D structure of a protein determines its function, and understanding protein folding is crucial for drug discovery, enzyme engineering, and disease research.
+## Methodology
 
-This project implements a **deep learning framework** to predict protein secondary structures from amino acid sequences. Using neural networks, the model learns patterns that determine alpha-helices, beta-sheets, and coils directly from sequence data.
+Two model implementations were explored:
 
-The work integrates computational biology with modern AI techniques to enable **data-driven protein structure modeling**.
+### Model 1: CNN-BiLSTM
+- 1D convolutional layer for local sequence feature extraction.
+- Two-layer bidirectional LSTM for sequential dependencies.
+- Fully connected classification layer.
 
----
+### Model 2: Embedding-BiLSTM-Attention
+- Amino acid embedding representation.
+- Bidirectional LSTM for contextual sequence learning.
+- Attention mechanism for sequence feature weighting.
+- Fully connected layer for three-class prediction.
 
-> > Objectives
+## Dataset
+CB513 protein dataset (for the CNN-BiLSTM implementation).
 
-* Collect and preprocess protein sequence and structure datasets
-* Encode amino acid sequences for deep learning input
-* Train neural networks (CNNs, RNNs, or hybrid models) for secondary structure prediction
-* Evaluate model performance using accuracy, precision, and recall
-* Demonstrate AI-assisted protein structure modeling
+## Evaluation
+The reported experimental result shows:
 
----
+- Overall Q3 accuracy: 70.2%
+- Helix accuracy: 72.4%
+- Strand accuracy: 67.1%
+- Coil accuracy: 71.3%
 
-> > Background
+## Tools and Technologies
+Python, PyTorch, NumPy, Pandas, CNN, BiLSTM and Attention Mechanisms.
 
-Proteins fold into specific 3D conformations determined by their amino acid sequences. Experimental determination of protein structures (e.g., X-ray crystallography, NMR, Cryo-EM) is costly and time-consuming.
-
-Deep learning provides an alternative by learning sequence-structure relationships from existing protein databases such as **PDB (Protein Data Bank)**.
-
-This project integrates:
-
-* Protein Sequence Encoding (one-hot, embeddings, physicochemical features)
-* Deep Learning Models (CNN, RNN, LSTM, Transformer)
-* Secondary Structure Prediction (alpha-helix, beta-sheet, coil)
-* Data-Driven Computational Biology
-
----
-
-> > Technologies & Tools
-
-* Python
-* NumPy / Pandas
-* PyTorch / TensorFlow
-* Biopython (protein sequence handling)
-* Matplotlib / Seaborn
-
----
-
-> . System Architecture
-
-```text id="rj8e2k"
-Protein Sequence Data
-          ↓
-Sequence Encoding & Feature Extraction
-          ↓
-Deep Learning Model Training (CNN / RNN)
-          ↓
-Secondary Structure Prediction
-          ↓
-Performance Evaluation & Visualization
-```
-
----
-
-> > Methodology
-
-1. **Data Collection**
-   Protein sequences and annotated secondary structures are obtained from datasets like CB513, PDB, or DSSP.
-
-2. **Sequence Encoding**
-   Amino acids are represented using one-hot encoding, physicochemical properties, or learned embeddings to form model input.
-
-3. **Model Design**
-   Neural networks (CNN, RNN, or hybrid models) are designed to capture local and long-range dependencies in sequences.
-
-4. **Model Training**
-   The network is trained using supervised learning, optimizing cross-entropy or categorical loss functions.
-
-5. **Prediction & Evaluation**
-   The trained model predicts secondary structures for unseen sequences. Performance is evaluated using accuracy, Q3 score, confusion matrix, and other relevant metrics.
-
----
-
-> > Results
-
-The deep learning framework demonstrates:
-
-* Accurate prediction of protein secondary structures (70.27%)
-* Effective learning of sequence-structure relationships
-* Reduced reliance on computationally expensive experimental methods
-* Visualizations of predicted vs. actual secondary structures for interpretability
-
----
-
-> > Applications
-
-* Protein engineering and drug design
-* Understanding protein function and interactions
-* Computational structural biology research
-* Accelerating large-scale protein annotation
-* Benchmarking AI models for biological sequence analysis
-
----
-
-> > Future Work
-
-* Extend to full 3D tertiary structure prediction
-* Incorporate transformer-based architectures (e.g., AlphaFold-style models)
-* Use multiple sequence alignments for evolutionary feature extraction
-* Integrate attention mechanisms for long-range interaction modeling
-* Apply generative models for protein design
-
----
-
-> > How to Run
-
-```bash id="w0fgh2"
-pip install numpy pandas biopython torch matplotlib seaborn
-python train_protein_structure_model.py
-```
-
----
-
-> > Key Concepts
-
-* Protein Secondary Structure Prediction
-* Sequence Encoding (One-hot, Embeddings)
-* Convolutional / Recurrent Neural Networks
-* Data-Driven Computational Biology
-* Deep Learning for Protein Modeling
-
----
-
-> > Author
-
-**Srikanth Shanmugam**
-Electronics & Instrumentation Engineer
-AI • Computational Biology • Intelligent Scientific Systems
-
-GitHub: [https://github.com/srikth](https://github.com/srikth)
-LinkedIn: [https://www.linkedin.com/in/srikanth-shanmugam](https://www.linkedin.com/in/srikanth-shanmugam)
-
----
-
-> > References
-
-* Cuff, J. & Barton, G. — Prediction of protein secondary structure from sequence
-* Heffernan, R. et al. — Deep learning for protein structure prediction
-* Biopython Documentation (Protein Data Handling)
-* PyTorch / TensorFlow Documentation (Deep Learning Libraries)
-* Recent Research on Deep Learning in Computational Biology
-
-
+## Applications
+Computational biology, bioinformatics, protein structure analysis and scientific machine learning.
